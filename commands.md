@@ -11,6 +11,7 @@ docker compose down --rmi all --volumes
 
 ```bash
 npx vp run db:migrate:local
+npx vp run db:seed:local
 npx wrangler d1 export DB --local --output=.wrangler/backup.sql
 npx wrangler d1 execute DB --local --file=.wrangler/backup.sql
 ```
