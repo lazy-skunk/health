@@ -66,7 +66,7 @@ export function AuthView({ user, locale }: { user: User | null; locale: Locale }
     >
       {!user && (
         <img
-          src={`${import.meta.env.BASE_URL}branding/google-g.svg`}
+          src={`${import.meta.env.BASE_URL}google-g.svg`}
           alt=""
           width={20}
           height={20}
