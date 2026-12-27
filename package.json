@@ -9,9 +9,9 @@
     "lint": "vp lint",
     "preview": "vp preview",
     "prepare": "vp config",
-    "db:migrate:local": "wrangler d1 migrations apply health-progress-tracker --local",
-    "db:seed:local": "wrangler d1 execute health-progress-tracker --local --file=scripts/seed-local.sql",
-    "db:migrate:remote": "wrangler d1 migrations apply health-progress-tracker --remote"
+    "db:migrate:local": "wrangler d1 migrations apply health --local",
+    "db:seed:local": "wrangler d1 execute health --local --file=scripts/seed-local.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply health --remote"
   },
   "dependencies": {
     "chart.js": "^4.6.1",
