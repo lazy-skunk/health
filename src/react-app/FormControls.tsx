@@ -28,3 +28,33 @@ export function TextInput(props: {
     </div>
   );
 }
+
+export function SelectInput<const T extends string>(props: {
+  label: string;
+  value: T;
+  options: readonly T[];
+  labels: Record<T, string>;
+  onChange: (value: T) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="grid gap-2">
+      <label htmlFor={id}>{props.label}</label>
+      <select
+        id={id}
+        value={props.value}
+        className="bg-foreground/3 hover:bg-foreground/6 min-w-0 rounded p-2 motion-safe:transition-colors"
+        onChange={(event) => {
+          const value = props.options.find((option) => option === event.target.value);
+          if (value !== undefined) props.onChange(value);
+        }}
+      >
+        {props.options.map((option) => (
+          <option key={option} value={option} className="bg-background text-foreground">
+            {props.labels[option]}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}

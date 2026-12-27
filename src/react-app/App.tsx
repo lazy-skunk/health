@@ -1,18 +1,24 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, Route, Routes } from "react-router";
+import { NavLink, Navigate, Route, Routes } from "react-router";
 
 import { AuthErrorView } from "./features/auth/AuthErrorView";
 import { AuthView } from "./features/auth/AuthView";
 import { useSession } from "./features/auth/session";
 import { BodyCompositionView } from "./features/body-composition/BodyCompositionView";
+import { NutritionOptimizerView } from "./features/nutrition-optimizer/NutritionOptimizerView";
 import { readLocalValue, writeLocalValue } from "./storage";
 import { t } from "./translations";
 import type { Locale } from "./translations";
 
-const storedLocaleKey = "health-progress-tracker.locale";
+const navLinkClass =
+  "py-2 underline-offset-4 hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline";
+
+const storedLocaleKey = "health.locale";
 
 function readStoredLocale(): Locale {
-  return readLocalValue(storedLocaleKey) === "en" ? "en" : "ja";
+  const locale =
+    readLocalValue(storedLocaleKey) ?? readLocalValue("health-progress-tracker.locale");
+  return locale === "en" ? "en" : "ja";
 }
 
 export function App() {
@@ -48,9 +54,17 @@ export function App() {
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col gap-6 p-6">
       <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4">
-        <h1 className="text-lg font-bold">
-          {user ? <Link to="/body">{t(locale, "app.title")}</Link> : t(locale, "app.title")}
-        </h1>
+        <h1 className="text-lg font-bold">{t(locale, "app.title")}</h1>
+        {user && (
+          <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <NavLink to="/body" className={navLinkClass}>
+              {t(locale, "body.title")}
+            </NavLink>
+            <NavLink to="/nutrition" className={navLinkClass}>
+              {t(locale, "nutrition.title")}
+            </NavLink>
+          </nav>
+        )}
         <div className="ml-auto flex flex-wrap items-center justify-end gap-4">
           {languageSelect}
           {user && <AuthView key={user.id} user={user} locale={locale} />}
@@ -71,6 +85,7 @@ export function App() {
             <>
               <Route path="/" element={<Navigate to="/body" replace />} />
               <Route path="/body" element={<BodyCompositionView user={user} locale={locale} />} />
+              <Route path="/nutrition" element={<NutritionOptimizerView locale={locale} />} />
               <Route path="*" element={<p role="status">{t(locale, "app.not_found")}</p>} />
             </>
           ) : (

@@ -16,8 +16,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "health-progress-tracker",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "health",
+      "database_id": "fa4e145f-8f47-4c65-97cc-7917b10cbe92",
       "migrations_dir": "migrations",
     },
   ],
