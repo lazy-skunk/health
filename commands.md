@@ -11,7 +11,16 @@ docker compose down --rmi all --volumes
 
 ```bash
 git remote -v
-git remote set-url origin https://USERNAME@github.com/USERNAME/REPOSITORY.git
+git remote set-url origin https://lazy-skunk@github.com/lazy-skunk/health.git
+```
+
+## GitHub
+
+```bash
+gh repo edit --delete-branch-on-merge --enable-auto-merge
+gh ruleset list
+gh api -X POST repos/lazy-skunk/health/rulesets --input .github/protect-main.json
+gh api -X PUT repos/lazy-skunk/health/rulesets/30560100 --input .github/protect-main.json
 ```
 
 ## Pre-commit
