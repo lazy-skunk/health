@@ -8,15 +8,9 @@ import { useToday } from "../../useToday";
 import { defaultDuration, computeStatistics, type Granularity } from "./bodyComposition";
 import { BodyCompositionDashboard } from "./BodyCompositionDashboard";
 import { BodyCompositionForm } from "./BodyCompositionForm";
+import { type Draft, resolveDraft, toRecord, replaceRecord } from "./recordDraft";
 import { deleteRecord, loadRecords, saveRecord } from "./records";
 
-// An omitted field still follows the loaded record. An empty string is an explicit edit.
-type Draft = {
-  date?: string;
-  weight?: string;
-  body_fat?: string;
-  base?: { date: string; revision: number };
-};
 type Action = "saving" | "deleting" | "reloading" | null;
 type Notice =
   | "body.load_failed"
@@ -51,15 +45,12 @@ export function BodyCompositionView({ user, locale }: { locale: Locale; user: Us
   const [action, setAction] = useState<Action>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const inputVersion = useRef(0);
-  const date = draft.date ?? today;
-  const record = Array.isArray(history) ? history.find((item) => item.date === date) : undefined;
-  const revision = draft.base?.date === date ? draft.base.revision : (record?.revision ?? 0);
-  const hasRecord = !!record || revision > 0;
-  const form = {
-    date,
-    body_fat: draft.body_fat ?? record?.body_fat?.toString() ?? "",
-    weight: draft.weight ?? record?.weight.toString() ?? "",
-  };
+  const { form, revision, hasRecord } = resolveDraft(
+    draft,
+    today,
+    Array.isArray(history) ? history : [],
+  );
+  const { date } = form;
   const success =
     notice === "flash.body_composition_saved" || notice === "body.deleted" ? notice : null;
   const error = (!success && notice) || (history === "failed" ? "body.load_failed" : null);
@@ -117,21 +108,12 @@ export function BodyCompositionView({ user, locale }: { locale: Locale; user: Us
     setAction(kind);
     setNotice(null);
     try {
-      const remaining = history.filter((row) => row.date !== date);
       if (kind === "deleting") {
         await deleteRecord(user.id, date, revision);
-        setHistory(remaining);
+        setHistory(history.filter((row) => row.date !== date));
       } else {
-        const saved = await saveRecord(
-          user.id,
-          {
-            date,
-            weight: Number(form.weight),
-            body_fat: form.body_fat === "" ? null : Number(form.body_fat),
-          },
-          revision,
-        );
-        setHistory([saved, ...remaining].sort((a, b) => b.date.localeCompare(a.date)));
+        const saved = await saveRecord(user.id, toRecord(form), revision);
+        setHistory(replaceRecord(history, saved));
       }
       if (version !== inputVersion.current) return;
       setDraft({ date: draft.date });
