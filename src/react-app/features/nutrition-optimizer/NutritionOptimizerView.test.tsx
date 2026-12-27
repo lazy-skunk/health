@@ -124,6 +124,7 @@ it("rejects empty nutrient values, invalid units and out-of-range ratios before 
     "nutrition.nutrient_range",
   );
   expect(
+    // @ts-expect-error Verify runtime validation of an invalid energy unit.
     parseNutritionForm({ ...input, constraints: [{ ...initialConstraint, unit: "pfc_ratio" }] }),
   ).toBe("nutrition.invalid_constraint");
   expect(

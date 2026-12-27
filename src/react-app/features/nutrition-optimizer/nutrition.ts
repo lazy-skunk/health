@@ -12,12 +12,7 @@ export type FoodFormState = {
   maximum: string;
 };
 
-export type ConstraintFormState = {
-  minMax: "min" | "max";
-  nutrient: NutrientKey;
-  unit: "amount" | "energy" | "pfc_ratio";
-  value: string;
-};
+export type ConstraintFormState = Constraint<string>;
 export type NutritionDraft = {
   foods: FoodFormState[];
   constraints: ConstraintFormState[];
@@ -66,7 +61,7 @@ export function localizedNutrientLabels(locale: Locale): Record<NutrientKey, str
 }
 
 export type Macro = Exclude<NutrientKey, "energy">;
-type Constraint = { minMax: "min" | "max"; value: number } & (
+type Constraint<Value = number> = { minMax: "min" | "max"; value: Value } & (
   | { nutrient: "energy"; unit: "energy" }
   | { nutrient: Macro; unit: "amount" | "pfc_ratio" }
 );
@@ -108,17 +103,12 @@ export function parseNutritionForm(draft: NutritionDraft) {
   }
   const constraints: Constraint[] = [];
   for (const row of draft.constraints) {
-    const { nutrient, unit, minMax } = row;
+    const { nutrient, unit } = row;
     const value = parseNumber(row.value);
     if (!(value >= 0 && value <= 1000000)) return "nutrition.constraint_range";
-    if (nutrient === "energy") {
-      if (unit !== "energy") return "nutrition.invalid_constraint";
-      constraints.push({ nutrient, unit, minMax, value });
-    } else {
-      if (unit === "energy") return "nutrition.invalid_constraint";
-      if (unit === "pfc_ratio" && value > maximumPfcRatio) return "nutrition.pfc_range";
-      constraints.push({ nutrient, unit, minMax, value });
-    }
+    if ((nutrient === "energy") !== (unit === "energy")) return "nutrition.invalid_constraint";
+    if (unit === "pfc_ratio" && value > maximumPfcRatio) return "nutrition.pfc_range";
+    constraints.push({ ...row, value });
   }
   return { foods, constraints, objective: draft.objective } satisfies OptimizationInput;
 }

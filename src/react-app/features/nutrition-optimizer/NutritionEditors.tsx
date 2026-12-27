@@ -103,8 +103,9 @@ export function ConstraintEditor(props: {
           onChange={(value) =>
             props.onChange({
               ...props.constraint,
-              nutrient: value,
-              unit: value === "energy" ? "energy" : "amount",
+              ...(value === "energy"
+                ? { nutrient: value, unit: "energy" as const }
+                : { nutrient: value, unit: "amount" as const }),
             })
           }
         />
@@ -132,7 +133,11 @@ export function ConstraintEditor(props: {
             pfc_ratio: "%",
           }}
           options={props.constraint.nutrient === "energy" ? ["energy"] : ["amount", "pfc_ratio"]}
-          onChange={(value) => props.onChange({ ...props.constraint, unit: value })}
+          onChange={(unit) => {
+            if (props.constraint.nutrient !== "energy" && unit !== "energy") {
+              props.onChange({ ...props.constraint, unit });
+            }
+          }}
         />
       </div>
     </div>
