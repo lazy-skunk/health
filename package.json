@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "chart.js": "^4.6.1",
+    "highs": "^1.15.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.1"
