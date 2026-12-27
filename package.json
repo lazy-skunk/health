@@ -14,7 +14,7 @@
     "db:migrate:remote": "wrangler d1 migrations apply health --remote"
   },
   "dependencies": {
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.4",
     "highs": "^1.15.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
