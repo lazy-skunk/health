@@ -1,6 +1,6 @@
 # Health
 
-Track your weight and optional body fat percentage over time.
+Track body composition and optimize nutrient intake.
 
 ## Sources
 
