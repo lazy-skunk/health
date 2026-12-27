@@ -3,10 +3,24 @@
   "name": "health",
   "compatibility_date": "2026-10-30",
   "main": "src/worker/index.ts",
+  "vars": {
+    "GOOGLE_CLIENT_ID": "443051241077-tcmve7fqucdmqgarkbk2t7k2cganqp3v.apps.googleusercontent.com",
+  },
+  "secrets": { "required": ["GOOGLE_CLIENT_SECRET"] },
   "observability": {
     "enabled": true,
     "redact_query_string": true,
-    "logs": { "invocation_logs": false },
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true,
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true,
+    },
   },
   "assets": {
     "binding": "ASSETS",
