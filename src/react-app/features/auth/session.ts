@@ -4,7 +4,7 @@ import type { User } from "../../../shared/auth";
 import { api, ApiError, onSessionInvalidated, invalidateSession } from "../../cloudflare";
 import { writeLocalValue } from "../../storage";
 
-const authStorageKey = "health-progress-tracker.auth.changed";
+const authStorageKey = "health.auth.changed";
 
 type Session = { status: "loading"; user: null } | { status: "ready" | "error"; user: User | null };
 

@@ -56,9 +56,7 @@ it("ignores a slow refresh from before an account switch", async () => {
   renderApp();
   await screen.findByText("Records for alice");
   window.dispatchEvent(new Event("focus"));
-  window.dispatchEvent(
-    new StorageEvent("storage", { key: "health-progress-tracker.auth.changed" }),
-  );
+  window.dispatchEvent(new StorageEvent("storage", { key: "health.auth.changed" }));
   await screen.findByText("Records for bob");
   expect(screen.queryByText("Records for alice")).toBeNull();
   await act(async () => {

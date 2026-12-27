@@ -9,10 +9,12 @@ import { readLocalValue, writeLocalValue } from "./storage";
 import { t } from "./translations";
 import type { Locale } from "./translations";
 
-const storedLocaleKey = "health-progress-tracker.locale";
+const storedLocaleKey = "health.locale";
 
 function readStoredLocale(): Locale {
-  return readLocalValue(storedLocaleKey) === "en" ? "en" : "ja";
+  const locale =
+    readLocalValue(storedLocaleKey) ?? readLocalValue("health-progress-tracker.locale");
+  return locale === "en" ? "en" : "ja";
 }
 
 export function App() {

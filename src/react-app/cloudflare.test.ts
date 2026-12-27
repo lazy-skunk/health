@@ -47,7 +47,7 @@ describe("Worker session client", () => {
     });
     fetcher.mockReturnValueOnce(delayed).mockResolvedValueOnce(Response.json({ ok: true }));
     window.dispatchEvent(new Event("focus"));
-    const key = "health-progress-tracker.auth.changed";
+    const key = "health.auth.changed";
     const before = localStorage.getItem(key);
     await signOut();
     const notice = localStorage.getItem(key);
